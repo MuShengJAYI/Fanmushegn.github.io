@@ -1,184 +1,186 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>我的作品集</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>繁木的作品集</title>
     <style>
-        /* 基础样式重置 */
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Arial', sans-serif; background-color: #f4f4f4; color: #333; line-height: 1.6; padding: 20px; }
-
-        header { text-align: center; padding: 40px 0; }
-        header h1 { font-size: 2.5em; margin-bottom: 10px; color: #2c3e50; }
-        header p { font-size: 1.2em; color: #7f8c8d; }
-
-        /* 作品网格布局 */
-        .portfolio-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 20px;
-            max-width: 1400px;
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: #f9fafb;
+            color: #1f2937;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        header {
+            text-align: center;
+            padding: 50px 20px 30px;
+        }
+        header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 12px;
+            color: #111827;
+        }
+        header p {
+            font-size: 1.2rem;
+            color: #6b7280;
+            max-width: 600px;
             margin: 0 auto;
         }
-
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 24px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
         .project-card {
             background: white;
-            border-radius: 8px;
+            border-radius: 12px;
             overflow: hidden;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-            transition: transform 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
             cursor: pointer;
         }
         .project-card:hover {
-            transform: translateY(-5px);
+            transform: translateY(-6px);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.12);
         }
         .project-card img {
             width: 100%;
-            height: 200px;
+            height: 180px;
             object-fit: cover;
+            display: block;
         }
         .project-info {
-            padding: 15px;
+            padding: 16px;
         }
-        .project-info h3 { margin-bottom: 5px; font-size: 1.2em; }
-        .project-info p { color: #666; font-size: 0.9em; }
-
-        /* 模态框样式 (默认隐藏) */
+        .project-info h3 {
+            font-size: 1.1rem;
+            margin-bottom: 6px;
+            color: #1f2937;
+        }
+        .project-info p {
+            font-size: 0.95rem;
+            color: #6b7280;
+        }
         .modal {
             display: none;
             position: fixed;
-            z-index: 1000;
-            left: 0; top: 0;
+            top: 0; left: 0;
             width: 100%; height: 100%;
-            background-color: rgba(0,0,0,0.9);
-            overflow-y: auto;
+            background: rgba(0,0,0,0.92);
+            z-index: 1000;
             padding: 20px;
+            overflow-y: auto;
         }
         .modal-content {
             background: white;
-            margin: 20px auto;
-            padding: 30px;
-            border-radius: 8px;
             max-width: 800px;
-            max-height: 90vh;
-            overflow-y: auto;
+            margin: 40px auto;
+            padding: 30px;
+            border-radius: 12px;
+            position: relative;
         }
-        .close { 
-            color: white; 
-            float: right; 
-            font-size: 30px; 
-            font-weight: bold; 
-            cursor: pointer;
+        .close {
             position: absolute;
-            top: 10px;
+            top: 15px;
             right: 20px;
+            font-size: 32px;
+            color: #9ca3af;
+            cursor: pointer;
+            font-weight: bold;
         }
+        .close:hover { color: #ef4444; }
         .modal img {
             max-width: 100%;
             border-radius: 8px;
-            margin: 10px 0;
+            margin: 16px 0;
+        }
+        @media (max-width: 600px) {
+            header h1 { font-size: 2.2rem; }
+            .modal-content { margin: 20px auto; padding: 20px; }
         }
     </style>
 </head>
 <body>
 
-    <header>
-        <h1>👋 我是 [繁木]</h1>
-        <p>产品设计师 / 平面设计师 / 内容创作者 </p>
-    </header>
+<header>
+    <h1>👋 我是 繁木</h1>
+    <p>产品设计师 / 平面设计师 / 内容创作者</p>
+</header>
 
-    <div class="portfolio-grid" id="portfolioGrid">
-        <!-- 作品将通过 JS 动态生成 -->
-    </div>
+<div class="portfolio-grid" id="portfolioGrid"></div>
 
-    <!-- 详情模态框 -->
-    <div id="projectModal" class="modal">
-        <span class="close">&times;</span>
-        <div class="modal-content" id="modalContent">
-            <!-- 内容由 JS 注入 -->
-        </div>
-    </div>
+<div id="projectModal" class="modal">
+    <span class="close">&times;</span>
+    <div class="modal-content" id="modalContent"></div>
+</div>
 
-    <script>
-        // 这里存放你的作品数据 (模拟数据库)
-        // 你可以在这里修改成你自己的项目信息
-            const projects = [
-            {
-                id: 1,
-                title: "项目“雾山月”加湿器",
-                category: "网页设计",
-                thumbnail: "https://cdn2.flowus.cn/oss/d1beaa16-47d2-475a-b5c9-6f9500f6e374/001%E4%BA%A7%E5%93%811-1.jpg?time=1770714000&token=a8400e50ffbc65aa30211d3a9c1cc05a8bb876720708b393aeb62c1a47f8b73a&role=free&rate=512&x-oss-process=image/resize,w_960/quality,q_90", // 替换为你的图片链接
-                images: ["https://cdn2.flowus.cn/oss/d1beaa16-47d2-475a-b5c9-6f9500f6e374/001%E4%BA%A7%E5%93%811-1.jpg?time=1770714000&token=a8400e50ffbc65aa30211d3a9c1cc05a8bb876720708b393aeb62c1a47f8b73a&role=free&rate=512&x-oss-process=image/resize,w_960/quality,q_90text=大图1", "https://cdn2.flowus.cn/oss/a4e0160e-a59f-4dd5-b0ab-ffc3d7a36007/002%E4%BA%A7%E5%93%811-2.jpg?time=1770714000&token=6f430e7b2249a8f0ab4f9606d25081ba7e3254eb390d6541f17cb9e6b10bce64&role=sharePaid&rate=512&x-oss-process=image/resize,w_960/quality,q_90ext=大图2", "https://cdn2.flowus.cn/oss/52e68df3-3804-4059-8a1a-71c3033c0a44/003%E4%BA%A7%E5%93%811-3.jpg?time=1770714000&token=6b6913cea39f58a7ad9937ebd92dcf531f9e03d958645803f5f58028b2febe76&role=sharePaid&rate=512text=大图3", "https://via.placeholder.com/800x400?text=大图2", "https://via.placeholder.com/800x400?text=大图2", "https://via.placeholder.com/800x400?text=大图2", "https://via.placeholder.com/800x400?text=大图2", "https://via.placeholder.com/800x400?text=大图2", "https://via.placeholder.com/800x400?text=大图2", "https://via.placeholder.com/800x400?text=大图2"],
-                description: "这是一个完整的电商平台前端重构项目，使用了Vue.js框架。",
-                tech: "HTML, CSS, Vue.js"
-            },
-            {
-                id: 2,
-                title: "项目：ai图像",
-                category: "平面设计",
-                thumbnail: "https://i.ibb.co/B5q40kbs/2.jpgtext=项目2",
-                images: ["https://i.ibb.co/B5q40kbs/2.jpgtext=图1", "https://i.ibb.co/VYBdtv0c/3.jpgtext=大图2", "https://i.ibb.co/mwbc31h/4.jpgtext=大图3", "https://i.ibb.co/PsJ7V5r4/5.jpgtext=大图4", "https://i.ibb.co/GvSs55Nv/6.jpgtext=大图5"],
-                description: "为某咖啡品牌设计的全套VI手册，包括Logo、包装和门店导视。",
-                tech: "Adobe Illustrator, Photoshop"
-            }
-            // ... 添加更多项目 (直到20个)
-        ];
+<script>
+const projects = [
+    {
+        id: 1,
+        title: "品牌视觉系统设计",
+        category: "平面设计",
+        thumbnail: "https://via.placeholder.com/600x400/e0e7ff/4f46e5?text=品牌VI",
+        images: ["https://via.placeholder.com/800x500/e0e7ff/4f46e5?text=Logo+应用", "https://via.placeholder.com/800x500/f3f4f6/1f2937?text=包装设计"],
+        description: "为新兴咖啡品牌打造完整的视觉识别系统，包括Logo、色彩规范、字体系统及包装延展。",
+        tech: "Adobe Illustrator, Photoshop"
+    },
+    {
+        id: 2,
+        title: "电商App界面重构",
+        category: "产品设计",
+        thumbnail: "https://via.placeholder.com/600x400/cffafe/0e7490?text=App+UI",
+        images: ["https://via.placeholder.com/800x500/cffafe/0e7490?text=首页+交互", "https://via.placeholder.com/800x500/f0fdf4/166534?text=商品详情页"],
+        description: "主导某垂直电商App的用户体验升级，优化购物流程，提升转化率18%。",
+        tech: "Figma, ProtoPie, UserTesting"
+    },
+    {
+        id: 3,
+        title: "插画系列：城市记忆",
+        category: "内容创作",
+        thumbnail: "https://via.placeholder.com/600x400/fef3c7/d97706?text=插画系列",
+        images: ["https://via.placeholder.com/800x500/fef3c7/d97706?text=上海弄堂", "https://via.placeholder.com/800x500/fef3c7/92400e?text=成都茶馆"],
+        description: "以手绘+数字上色的方式记录中国不同城市的日常生活场景，共12幅。",
+        tech: "Procreate, Photoshop"
+    },
+    {
+        id: 4,
+        title: "年度报告信息可视化",
+        category: "数据设计",
+        thumbnail: "https://via.placeholder.com/600x400/fce7f3/be185d?text=数据可视化",
+        images: ["https://via.placeholder.com/800x500/fce7f3/be185d?text=动态图表", "https://via.placeholder.com/800x500/fdf2f8/db2777?text=信息架构"],
+        description: "为某科技公司设计年度社会责任报告，将复杂数据转化为易读的视觉叙事。",
+        tech: "Figma, Adobe After Effects"
+    }
+    // 👉 你可以在这里继续添加更多项目（最多20个）
+];
 
-        // 获取 DOM 元素
-        const grid = document.getElementById('portfolioGrid');
-        const modal = document.getElementById('projectModal');
-        const closeBtn = document.querySelector('.close');
-        const modalContent = document.getElementById('modalContent');
+function renderProjects() {
+    const grid = document.getElementById('portfolioGrid');
+    grid.innerHTML = '';
+    projects.forEach(p => {
+        const card = document.createElement('div');
+        card.className = 'project-card';
+        card.innerHTML = `
+            <img src="${p.thumbnail}" alt="${p.title}">
+            <div class="project-info">
+                <h3>${p.title}</h3>
+                <p>${p.category}</p>
+            </div>
+        `;
+        card.onclick = () => openModal(p);
+        grid.appendChild(card);
+    });
+}
 
-        // 渲染主页作品列表
-        function renderProjects() {
-            grid.innerHTML = '';
-            projects.forEach(project => {
-                const card = document.createElement('div');
-                card.className = 'project-card';
-                card.dataset.id = project.id;
-                card.innerHTML = `
-                    <img src="${project.thumbnail}" alt="${project.title}">
-                    <div class="project-info">
-                        <h3>${project.title}</h3>
-                        <p><strong>类别:</strong> ${project.category}</p>
-                    </div>
-                `;
-                card.addEventListener('click', () => openModal(project.id));
-                grid.appendChild(card);
-            });
-        }
-
-        // 打开模态框并填充内容
-        function openModal(id) {
-            const project = projects.find(p => p.id === id);
-            if (!project) return;
-
-            modalContent.innerHTML = `
-                <h2>${project.title}</h2>
-                <p><strong>技术栈:</strong> ${project.tech}</p>
-                <p>${project.description}</p>
-                ${project.images.map(img => `<img src="${img}" alt="${project.title}">`).join('')}
-            `;
-            modal.style.display = 'block';
-        }
-
-        // 关闭模态框
-        closeBtn.onclick = () => {
-            modal.style.display = 'none';
-        };
-
-        // 点击背景关闭
-        window.onclick = (event) => {
-            if (event.target === modal) {
-                modal.style.display = 'none';
-            }
-        };
-
-        // 页面加载完成后渲染
-        window.onload = renderProjects;
-    </script>
-
-</body>
-</html>
+function openModal(project) {
+    const modal = document.getElementById('projectModal');
+    const content = document.getElementById('modalContent');
+    content.innerHTML = `
+        <h2>${project.title}</h2>
+        <p><strong>领域：</strong>${project.category}</p>
+        <p><strong>工具：</strong>${project.tec
